@@ -1,0 +1,3 @@
+# Da aggiungere in ~/.config/bspwm/bspwmrc dopo "run lxpolkit"
+# Launch touchpad gestures
+pgrep -f libinput-gestures >/dev/null || libinput-gestures &
