@@ -110,4 +110,4 @@ git push
 - **Le gesture non fanno nulla:** controlla di essere nel gruppo `input` (serve logout/login) e che giri una sola istanza.
 - **Il desktop cambia di più di uno scatto:** verifica che non ci siano due istanze (`pgrep -af libinput-gestures`).
 - **Il comando funziona a mano ma non con lo swipe:** crea uno script che esporti `DISPLAY=:0` e richiamalo dal file di configurazione con il percorso assoluto.
-- **Questo è il mio primo commit**
+
