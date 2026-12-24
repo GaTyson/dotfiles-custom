@@ -1,0 +1,2 @@
+world-clock .local/bin/world-clock
+show-cal .local/bin/show-cal

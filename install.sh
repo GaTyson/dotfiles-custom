@@ -17,4 +17,11 @@ cp "$D/picom/picom-animations.conf" ~/.config/bspwm/config/picom/
 grep -q "libinput-gestures" ~/.config/bspwm/bspwmrc || \
   printf '\n# Launch touchpad gestures\npgrep -f libinput-gestures >/dev/null || libinput-gestures &\n' >> ~/.config/bspwm/bspwmrc
 
-echo "Fatto. Fai logout/login (gruppo input) e poi: bspc wm -r"
+# Scorciatoie delle notifiche
+SX="$BSP/config/sxhkdrc"
+grep -q 'bin/show-cal' "$SX" ||
+    printf '\nsuper + c\n    ~/.local/bin/show-cal\n' >> "$SX"
+grep -q 'bin/world-clock' "$SX" ||
+    printf '\nsuper + h\n    ~/.local/bin/world-clock\n' >> "$SX"
+
+echo "Fatto. Fai logout/login (gruppo input), poi cambia tema una volta."

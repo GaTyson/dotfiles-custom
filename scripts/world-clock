@@ -1,0 +1,10 @@
+#!/bin/sh
+testo=""
+for voce in Roma:Europe/Rome Londra:Europe/London Mosca:Europe/Moscow "New York:America/New_York" "L'Avana:America/Havana" Manila:Asia/Manila Pechino:Asia/Shanghai Tokyo:Asia/Tokyo; do
+    citta=${voce%%:*}
+    
+    zona=${voce#*:}
+    testo="$testo$citta: $(TZ=$zona date '+%a %H:%M')
+"
+done
+notify-send -t 10000 "Orologio mondiale" "$testo"

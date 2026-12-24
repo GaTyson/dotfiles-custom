@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/bin:/bin
+
+gtk=${1-} icons=${2-} cursor=${3-}
+re='^[A-Za-z0-9 _.+-]+$'
+for v in "$gtk" "$icons" "$cursor"; do
+    [[ $v =~ $re ]] || { echo "Nome non valido: $v" >&2; exit 1; }
+done
+
+dir=/var/lib/lightdm-rice
+conf=/etc/lightdm/lightdm-gtk-greeter.conf.d
+install -d -m 755 "$dir" "$conf"
+
+# lo sfondo arriva da stdin, così root non apre file scelti dall'utente
+tmp=$(mktemp "$dir/wall.XXXXXX")
+head -c 30M > "$tmp"
+if [[ -s $tmp ]]; then
+    chmod 644 "$tmp"
+    mv -f "$tmp" "$dir/wallpaper"
+else
+    rm -f "$tmp"
+fi
+
+printf '[greeter]\ntheme-name=%s\nicon-theme-name=%s\ncursor-theme-name=%s\nbackground=%s\n' \
+    "$gtk" "$icons" "$cursor" "$dir/wallpaper" > "$conf/90-rice.conf"
+chmod 644 "$conf/90-rice.conf"

@@ -111,3 +111,5 @@ git push
 - **Il desktop cambia di più di uno scatto:** verifica che non ci siano due istanze (`pgrep -af libinput-gestures`).
 - **Il comando funziona a mano ma non con lo swipe:** crea uno script che esporti `DISPLAY=:0` e richiamalo dal file di configurazione con il percorso assoluto.
 
+
+Scorciatoie: `Super + c` calendario, `Super + h` orologio mondiale (in `sxhkdrc`, ripristinate da `install.sh`).
